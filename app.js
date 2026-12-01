@@ -10,20 +10,20 @@ const OFFER = {
   "fees": [
     {
       "icon": "tag",
-      "text": "$0 monthly fee"
+      "text": "$0 setup fee and $0 monthly fee"
     },
     {
       "icon": "calendar",
-      "text": "AfriToGo fees waived for your first 30 days after going live"
+      "text": "Pickup orders: 0% for your first 30 days or first 10 pickup orders, whichever comes first"
     },
     {
       "icon": "coins",
-      "text": "After that:",
+      "text": "Your rates:",
       "items": [
         "Delivery orders: 18%",
-        "Pickup orders: 6%"
+        "Pickup orders: 6% after your launch period"
       ],
-      "helper": "Full fee details are included in your partner agreement."
+      "helper": "Full fee details are in Schedule A of your partner agreement."
     }
   ],
   "includedHeading": "What's included",
@@ -55,8 +55,8 @@ const OFFER = {
       "heading": "Grow",
       "bullets": [
         "\"New on AfriToGo\" spotlight when you launch",
-        "Launch Value Session: we help you create 2–4 bundles or offers that bring in orders without cutting your margins",
-        "Eligible for AfriToGo collections and campaigns (e.g. Great Value, cuisine features, launch marketing)"
+        "AfriToGo Value Program: we help you pick 1–3 deals (combos, family packs and more) that bring in orders without cutting your margins",
+        "Value Program partners featured on the home page banner and in Great Value"
       ]
     },
     {
