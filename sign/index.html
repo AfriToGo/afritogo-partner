@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign your partner agreement · AfriToGo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --orange:#F84803; --orange-dark:#D83F05; --black:#111111; --grey:#4A4F55; --line:#E6E7EA; --soft:#FFF4EE; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; color:var(--black); background:#FAFAFA; line-height:1.55; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 16px; }
+  header .in { max-width:760px; margin:0 auto; font-weight:800; font-size:20px; color:var(--orange); }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 20px; margin-bottom:16px; }
+  .eyebrow { color:var(--orange); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin:0 0 6px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 8px; font-weight:800; }
+  h2 { font-size:19px; margin:0 0 12px; font-weight:800; }
+  .muted { color:var(--grey); }
+  .doc { max-height:56vh; overflow:auto; border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff; font-size:14.5px; }
+  .doc h3 { font-size:14.5px; margin:18px 0 6px; font-weight:800; }
+  .doc h3:first-child { margin-top:0; }
+  .doc p { margin:0 0 8px; } .doc ul { margin:0 0 8px 18px; padding:0; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 12px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; }
+  th { background:var(--soft); }
+  tr:last-child td { font-weight:700; }
+  .hint { font-size:13px; color:var(--grey); margin-top:8px; }
+  label.check { display:flex; gap:12px; align-items:flex-start; padding:10px 0; font-size:15px; cursor:pointer; }
+  label.check input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--orange); flex:none; }
+  .field { margin-bottom:14px; }
+  .field label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; }
+  .field input { width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1px solid #CFD2D6; border-radius:10px; }
+  .field input:focus, .pad:focus-within { outline:2px solid var(--orange); outline-offset:1px; }
+  .pad { position:relative; border:1px dashed #B9BDC2; border-radius:12px; background:#fff; touch-action:none; }
+  .pad canvas { display:block; width:100%; height:180px; border-radius:12px; cursor:crosshair; }
+  .pad .base { position:absolute; left:18px; right:18px; bottom:42px; border-bottom:1px solid #D8DADD; pointer-events:none; }
+  .pad .x { position:absolute; left:20px; bottom:46px; color:#B9BDC2; font-weight:700; pointer-events:none; }
+  .row { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+  .link { background:none; border:none; color:var(--orange); font:inherit; font-weight:700; cursor:pointer; padding:8px 0; min-height:44px; }
+  .btn { display:block; width:100%; background:var(--orange); color:#fff; border:none; border-radius:12px; font:inherit; font-weight:800; font-size:17px; padding:16px; cursor:pointer; min-height:52px; }
+  .btn:hover { background:var(--orange-dark); }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  .errors { background:#FFF1F0; border:1px solid #F5C2BE; color:#8A1C12; border-radius:12px; padding:12px 14px; margin-bottom:14px; display:none; }
+  .errors ul { margin:0; padding-left:18px; }
+  .center { text-align:center; }
+  .done-icon { width:64px; height:64px; border-radius:50%; background:var(--orange); color:#fff; font-size:34px; line-height:64px; margin:0 auto 14px; font-weight:800; }
+  .hidden { display:none; }
+  @media (max-width:600px) { h1 { font-size:24px; } .card { padding:18px 16px; } }
+</style>
+</head>
+<body>
+<header><div class="in">AfriToGo</div></header>
+<main>
+  <div id="loading" class="card center"><p class="muted">Loading your agreement…</p></div>
+
+  <div id="problem" class="card hidden"><h2>We couldn't open this link</h2><p id="problemText" class="muted"></p></div>
+
+  <div id="already" class="card center hidden">
+    <div class="done-icon">✓</div>
+    <h1>Already signed</h1>
+    <p class="muted">This agreement was signed on <span id="alreadyWhen"></span>. A copy was emailed to you. Reply to that email if you need anything.</p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <p class="eyebrow">Launch Partner agreement</p>
+      <h1>Welcome, <span id="biz"></span></h1>
+      <p class="muted">Please review the Merchant Partner Agreement and Fee Schedule below, then sign at the bottom. It takes about 5 minutes. You'll get a signed copy by email.</p>
+    </div>
+
+    <div class="card">
+      <h2>Merchant Partner Agreement</h2>
+      <div id="agreement" class="doc" tabindex="0" aria-label="Merchant Partner Agreement"></div>
+      <p class="hint">Scroll inside the box to read the full agreement.</p>
+    </div>
+
+    <div class="card">
+      <h2>Schedule A: Launch Partner Fee Schedule</h2>
+      <div id="fees"></div>
+    </div>
+
+    <form id="form" class="card" novalidate>
+      <h2>Sign</h2>
+      <div id="errors" class="errors" role="alert"></div>
+
+      <label class="check"><input type="checkbox" id="agree_terms"> <span>I have read and agree to the <b>Merchant Partner Agreement</b>.</span></label>
+      <label class="check"><input type="checkbox" id="agree_fees"> <span>I agree to the <b>Launch Partner Fee Schedule</b> (Schedule A).</span></label>
+      <label class="check"><input type="checkbox" id="agree_authority"> <span>I am authorized to sign on behalf of <b id="biz2"></b>.</span></label>
+      <label class="check"><input type="checkbox" id="agree_esign"> <span>I agree to sign electronically, and that my electronic signature is legally binding, just like a handwritten one.</span></label>
+
+      <div class="field" style="margin-top:12px">
+        <label for="signer_name">Full name</label>
+        <input id="signer_name" autocomplete="name" placeholder="e.g. Ama Mensah">
+      </div>
+      <div class="field">
+        <label for="signer_title">Title</label>
+        <input id="signer_title" autocomplete="organization-title" placeholder="e.g. Owner">
+      </div>
+
+      <div class="field">
+        <label>Signature</label>
+        <div class="pad"><canvas id="pad" aria-label="Draw your signature here"></canvas><span class="x">✕</span><div class="base"></div></div>
+        <div class="row"><span class="hint" style="margin:0">Sign with your finger or mouse.</span><button type="button" class="link" id="clear">Clear</button></div>
+      </div>
+
+      <button class="btn" id="submit" type="submit">Sign agreement</button>
+      <p class="hint center">By clicking "Sign agreement" you sign this Agreement and Schedule A electronically.</p>
+    </form>
+  </div>
+
+  <div id="success" class="card center hidden">
+    <div class="done-icon">✓</div>
+    <h1>Thank you, you're signed!</h1>
+    <p class="muted">Signed on <span id="signedWhen"></span>. We've emailed you a copy of your signed agreement with the next steps to get your store live.</p>
+  </div>
+</main>
+
+<script>
+// ============ SETTINGS ============
+// Paste the SAME Web app URL used by the partner application form (app.js → APPS_SCRIPT_URL).
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmMCgZ_U60vWhsKiLK5FDvsrOnZV_kQmenmogQx61AJcWv5w18H1D7643PJjb0_Mbf/exec";
+// ==================================
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const token = new URLSearchParams(location.search).get("t") || "";
+  const show = (id) => { ["loading","problem","already","app","success"].forEach(x => $(x).classList.toggle("hidden", x !== id)); window.scrollTo(0, 0); };
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+  async function call(payload) {
+    const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    return res.json();
+  }
+
+  function renderSection(s) {
+    let h = s.title ? "<h3>" + esc(s.title) + "</h3>" : "";
+    s.blocks.forEach(b => {
+      if (b.p) h += "<p>" + esc(b.p) + "</p>";
+      if (b.ul) h += "<ul>" + b.ul.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+      if (b.table) h += "<table>" + b.table.map((r, i) => "<tr>" + r.map(c => i === 0 ? "<th>" + esc(c) + "</th>" : "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>";
+    });
+    return h;
+  }
+
+  // ---- signature pad ----
+  const canvas = $("pad"); const ctx = canvas.getContext("2d"); let drawing = false, hasInk = false, last = null;
+  function sizePad() {
+    const r = canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    const keep = hasInk ? canvas.toDataURL() : null;
+    canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111111";
+    if (keep) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = keep; }
+  }
+  const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  canvas.addEventListener("pointerdown", e => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x, last.y, 1.1, 0, Math.PI * 2); ctx.fillStyle = "#111"; ctx.fill(); hasInk = true; });
+  canvas.addEventListener("pointermove", e => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; hasInk = true; });
+  ["pointerup","pointercancel","pointerleave"].forEach(t => canvas.addEventListener(t, () => { drawing = false; }));
+  $("clear").addEventListener("click", () => { hasInk = false; ctx.clearRect(0, 0, canvas.width, canvas.height); });
+  window.addEventListener("resize", sizePad);
+
+  function signatureData() {
+    // white background PNG, trimmed size
+    const out = document.createElement("canvas"); out.width = canvas.width; out.height = canvas.height;
+    const o = out.getContext("2d"); o.fillStyle = "#fff"; o.fillRect(0, 0, out.width, out.height); o.drawImage(canvas, 0, 0);
+    return out.toDataURL("image/png");
+  }
+
+  function showErrors(list) {
+    const box = $("errors");
+    box.innerHTML = "<ul>" + list.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+    box.style.display = "block"; box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errs = [];
+    if (!$("agree_terms").checked) errs.push("Please confirm you agree to the Merchant Partner Agreement.");
+    if (!$("agree_fees").checked) errs.push("Please confirm you agree to the Fee Schedule.");
+    if (!$("agree_authority").checked) errs.push("Please confirm you are authorized to sign for the business.");
+    if (!$("agree_esign").checked) errs.push("Please agree to sign electronically.");
+    if ($("signer_name").value.trim().length < 3) errs.push("Please type your full name.");
+    if (!$("signer_title").value.trim()) errs.push("Please enter your title (for example Owner or Manager).");
+    if (!hasInk) errs.push("Please draw your signature.");
+    if (errs.length) return showErrors(errs);
+    $("errors").style.display = "none";
+    const btn = $("submit"); btn.disabled = true; btn.textContent = "Signing…";
+    try {
+      const r = await call({
+        action: "agreement_sign", token,
+        agree_terms: true, agree_fees: true, agree_authority: true, agree_esign: true,
+        signer_name: $("signer_name").value.trim(), signer_title: $("signer_title").value.trim(),
+        signature: signatureData(), user_agent: navigator.userAgent,
+        client_tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "")
+      });
+      if (r.ok) { $("signedWhen").textContent = r.signedAt; show("success"); }
+      else showErrors(r.errors || ["Something went wrong. Please try again."]);
+    } catch (err) {
+      showErrors(["We couldn't reach our server. Check your connection and try again."]);
+    } finally { btn.disabled = false; btn.textContent = "Sign agreement"; }
+  });
+
+  async function load() {
+    if (!token) { $("problemText").textContent = "This page needs the private signing link from your approval email. Please open the link in that email."; return show("problem"); }
+    try {
+      const r = await call({ action: "agreement_get", token });
+      if (!r.ok) { $("problemText").textContent = (r.errors || ["This link is not valid."]).join(" "); return show("problem"); }
+      if (r.signed) { $("alreadyWhen").textContent = r.signedAt; return show("already"); }
+      $("biz").textContent = r.info.business; $("biz2").textContent = r.info.business;
+      $("signer_name").value = r.info.applicant || "";
+      $("agreement").innerHTML = r.agreement.map(renderSection).join("");
+      $("fees").innerHTML = renderSection(r.fees);
+      show("app"); sizePad();
+    } catch (err) {
+      $("problemText").textContent = "We couldn't load your agreement. Check your connection and refresh the page.";
+      show("problem");
+    }
+  }
+  load();
+})();
+</script>
+</body>
+</html>
